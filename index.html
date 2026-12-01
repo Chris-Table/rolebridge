@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoleBridge | Resume and job post matcher</title>
+  <meta name="description" content="See which words in a job post your resume is missing. Runs entirely in your browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <span class="logo">RoleBridge</span>
+    <nav>
+      <a href="#how">How it works</a>
+      <button type="button" id="theme" class="ghost">Theme: System</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <h1>Ghosted again? Check the words before you send.</h1>
+      <p>Paste your resume and a job post. See what matches, what is missing, and which lines to strengthen. Your text never leaves this browser.</p>
+      <a class="button" href="#tool">Check my match</a>
+    </section>
+
+    <section class="wrap" id="tool">
+      <div class="inputs">
+        <label for="resume">Your resume
+          <textarea id="resume" rows="12" placeholder="Paste your resume text"></textarea>
+        </label>
+        <label for="job">The job post
+          <textarea id="job" rows="12" placeholder="Paste the job description"></textarea>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" id="analyze">Analyze</button>
+        <button type="button" id="sample" class="ghost">Load sample</button>
+        <button type="button" id="clear" class="ghost">Clear</button>
+      </div>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="wrap" id="results" hidden aria-live="polite">
+      <h2>Your results</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Keyword coverage</h3>
+          <p class="score" id="coverage"></p>
+          <p class="muted">Share of the job post's terms found in your resume. Wording overlap, not a hiring prediction.</p>
+          <p class="muted">TF-IDF cosine similarity: <strong id="similarity"></strong></p>
+        </article>
+        <article class="card">
+          <h3>Matched terms</h3>
+          <ul class="chips ok" id="matched"></ul>
+        </article>
+        <article class="card">
+          <h3>Missing terms</h3>
+          <ul class="chips gap" id="missing"></ul>
+          <p class="muted">Add one only if it is true for you.</p>
+        </article>
+      </div>
+      <article class="card">
+        <h3>Requirement by requirement</h3>
+        <ol id="requirements"></ol>
+      </article>
+    </section>
+
+    <section class="wrap" id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Tokenize</strong> both texts into sentences and words.</li>
+        <li><strong>Remove stop words</strong> and job-post filler such as "required".</li>
+        <li><strong>Stem</strong> each word (Snowball), so "cleaning" and "cleaned" match.</li>
+        <li><strong>Add phrases</strong> (bigrams) such as "data cleaning".</li>
+        <li><strong>Weigh terms with TF-IDF</strong>, treating every line as a document.</li>
+        <li><strong>Compare with cosine similarity</strong>, overall and for each requirement.</li>
+      </ol>
+      <p class="muted">Limits: it compares word stems, so it does not know that two different words can mean the same thing.</p>
+    </section>
+  </main>
+
+  <footer>RoleBridge, a course project for Introduction to Natural Language Processing</footer>
+
+  <script src="nlp-core.js"></script>
+  <script src="stemmers.js"></script>
+  <script src="analyze.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
